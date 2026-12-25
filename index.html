@@ -20,9 +20,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pinyon+Script&family=Special+Elite&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500;1,600&family=Noto+Serif+KR:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/scene-sealed.jpg">
+<link rel="preload" as="image" href="assets/scene-open.jpg">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23a8862f'/><text x='50' y='64' font-size='40' text-anchor='middle' fill='%235a4211' font-family='serif'>CM</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23a8862f'/><text x='50' y='64' font-size='40' text-anchor='middle' fill='%235a4211' font-family='Georgia,serif'>CM</text></svg>">
 </head>
 <body class="is-sealed">
 
@@ -30,22 +32,15 @@
 <section id="scene" class="scene" aria-label="봉인된 초대장">
   <p class="scene-to type">To. the members of<br><span class="gothic">Chiang Mai Society</span></p>
 
-  <div class="tray-wrap">
-    <svg id="tray" class="tray" viewBox="0 0 400 400" aria-hidden="true"></svg>
-
-    <div class="envelope" id="envelope">
-      <div class="env-back"></div>
-      <div class="env-letter">
-        <p class="gothic letter-title">You're Invited</p>
-        <p class="type letter-sub">DATE: JANUARY 2ND, 2PM<br>PLACE: ████████ 174</p>
-        <p class="type letter-tiny">DON'T FORGET TO WEAR RED</p>
-      </div>
-      <div class="env-front"></div>
-      <div class="env-flap-wrap"><div class="env-flap"></div></div>
-      <button class="seal" id="sealBtn" aria-label="실링을 눌러 개봉하기">
-        <svg viewBox="0 0 120 120" class="seal-svg" aria-hidden="true"><use href="#sealArt"/></svg>
-      </button>
+  <div class="stage" id="envelope">
+    <img class="ph ph-sealed" src="assets/scene-sealed.jpg" alt="은쟁반 위에 금색 실링으로 봉인된 레드 봉투">
+    <img class="ph ph-open" src="assets/scene-open.jpg" alt="" aria-hidden="true">
+    <div class="card-text" aria-hidden="true">
+      <p class="gothic card-title">You're Invited</p>
+      <p class="type card-sub">JANUARY 2ND · 2 PM</p>
+      <p class="type card-tiny">CHIANG MAI SOCIETY · EST. 2019</p>
     </div>
+    <button class="seal-hit" id="sealBtn" aria-label="실링을 눌러 개봉하기"></button>
   </div>
 
   <p class="scene-hint hand" id="sceneHint">실링을 눌러 개봉하세요</p>
@@ -69,7 +64,7 @@
 <main id="invite" class="invite" hidden>
 
   <section class="hero">
-    <svg viewBox="0 0 120 120" class="hero-seal" aria-hidden="true"><use href="#sealArt"/></svg>
+    <img class="hero-seal" src="assets/seal.png" alt="" aria-hidden="true">
     <div class="lace">
       <div class="lace-inner paper">
         <p class="type hero-kicker">CHIANG MAI SOCIETY · EST. 2019</p>
@@ -127,9 +122,7 @@
       <div><p class="type course-fr">Dress Code · Rouge</p><h3 class="course-ko">드레스코드</h3></div>
     </header>
     <p class="big red-word">RED</p>
-    <p class="small">한 군데라도 레드면 통과! 오늘 나의 레드 포인트는?</p>
-    <div class="chips" id="redChips" role="group" aria-label="레드 포인트 고르기"></div>
-    <p class="hand pick-msg" id="redMsg" aria-live="polite"></p>
+    <p class="small">립, 니트, 양말, 액세서리… 한 군데라도 레드면 입장 OK.</p>
   </article>
 
   <!-- IV. Main : 메뉴 -->
@@ -187,47 +180,6 @@
     <p class="type dim">CHIANG MAI SOCIETY · EST. 2019 · HOSTED BY 여정</p>
   </footer>
 </main>
-
-<!-- shared SVG art -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <radialGradient id="waxG" cx="38%" cy="32%" r="75%">
-      <stop offset="0" stop-color="#e9cf7c"/>
-      <stop offset=".45" stop-color="#b08a2e"/>
-      <stop offset=".8" stop-color="#6e5214"/>
-      <stop offset="1" stop-color="#3f2e08"/>
-    </radialGradient>
-    <radialGradient id="waxIn" cx="50%" cy="45%" r="60%">
-      <stop offset="0" stop-color="#c9a447"/>
-      <stop offset="1" stop-color="#7a5c18"/>
-    </radialGradient>
-    <filter id="emboss">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/>
-      <feSpecularLighting in="b" surfaceScale="3" specularConstant=".9" specularExponent="18" lighting-color="#fff4c8" result="s">
-        <fePointLight x="-40" y="-60" z="120"/>
-      </feSpecularLighting>
-      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
-      <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".55" k4="0"/>
-    </filter>
-    <g id="sealArt">
-      <path filter="url(#emboss)" fill="url(#waxG)" d="M60 4c9 0 13 5 20 7s14 1 19 8 3 12 6 19 10 11 10 22-6 14-8 21 1 14-6 20-13 4-19 8-11 9-22 9-14-6-21-8-14 0-19-6-3-13-7-19-9-12-9-24 6-14 8-21-1-13 5-19 13-4 19-8 10-9 24-9z"/>
-      <circle cx="60" cy="60" r="38" fill="url(#waxIn)" filter="url(#emboss)"/>
-      <circle cx="60" cy="60" r="34" fill="none" stroke="#5c430f" stroke-width="1.2" opacity=".7"/>
-      <g filter="url(#emboss)" fill="#9c7a26" stroke="#5a4110" stroke-width=".8">
-        <path d="M60 36c4 5 4 9 0 13-4-4-4-8 0-13z"/>
-        <path d="M60 84c4-5 4-9 0-13-4 4-4 8 0 13z"/>
-        <path d="M36 60c5-4 9-4 13 0-4 4-8 4-13 0z"/>
-        <path d="M84 60c-5-4-9-4-13 0 4 4 8 4 13 0z"/>
-        <path d="M43 43c6 1 9 4 9 9-5 0-8-3-9-9z"/>
-        <path d="M77 43c-6 1-9 4-9 9 5 0 8-3 9-9z"/>
-        <path d="M43 77c6-1 9-4 9-9-5 0-8 3-9 9z"/>
-        <path d="M77 77c-6-1-9-4-9-9 5 0 8 3 9 9z"/>
-        <circle cx="60" cy="60" r="7"/>
-      </g>
-      <text x="60" y="63.5" text-anchor="middle" font-family="Pinyon Script, serif" font-size="11" fill="#3f2e08">CM</text>
-    </g>
-  </defs>
-</svg>
 
 <script src="assets/lock.js"></script>
 <script src="assets/app.js"></script>
