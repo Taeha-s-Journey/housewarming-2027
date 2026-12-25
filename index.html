@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chiang Mai Society · 여정의 집들이 초대장</title>
+<meta name="description" content="2027년 1월 2일 토요일 오후 2시, 여정의 집들이. 드레스코드는 레드.">
+<meta name="theme-color" content="#0d0b0b">
+
+<!-- KakaoTalk / OG preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chiang Mai Society">
+<meta property="og:title" content="Chiang Mai Society에서 초대장이 도착했습니다">
+<meta property="og:description" content="1월 2일 토요일 오후 2시 · 여정의 집들이 · 드레스코드 레드">
+<meta property="og:url" content="https://taeha-s-journey.github.io/housewarming-2027/">
+<meta property="og:image" content="https://taeha-s-journey.github.io/housewarming-2027/og.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pinyon+Script&family=Special+Elite&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23a8862f'/><text x='50' y='64' font-size='40' text-anchor='middle' fill='%235a4211' font-family='serif'>CM</text></svg>">
+</head>
+<body class="is-sealed">
+
+<!-- ============ SCENE 1 : sealed letter ============ -->
+<section id="scene" class="scene" aria-label="봉인된 초대장">
+  <p class="scene-to type">To. the members of<br><span class="gothic">Chiang Mai Society</span></p>
+
+  <div class="tray-wrap">
+    <svg id="tray" class="tray" viewBox="0 0 400 400" aria-hidden="true"></svg>
+
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-letter">
+        <p class="gothic letter-title">You're Invited</p>
+        <p class="type letter-sub">DATE: JANUARY 2ND, 2PM<br>PLACE: ████████ 174</p>
+        <p class="type letter-tiny">DON'T FORGET TO WEAR RED</p>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap-wrap"><div class="env-flap"></div></div>
+      <button class="seal" id="sealBtn" aria-label="실링을 눌러 개봉하기">
+        <svg viewBox="0 0 120 120" class="seal-svg" aria-hidden="true"><use href="#sealArt"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <p class="scene-hint hand" id="sceneHint">실링을 눌러 개봉하세요</p>
+  <p class="scene-from type">from. 여정</p>
+</section>
+
+<!-- ============ QUIZ (입장 심사) ============ -->
+<div class="quiz-overlay" id="quiz" role="dialog" aria-modal="true" aria-labelledby="quizTitle" hidden>
+  <div class="quiz-card paper">
+    <p class="type quiz-kicker">PRIVATE · MEMBERS ONLY</p>
+    <h2 class="gothic quiz-title" id="quizTitle">Entrance Check</h2>
+    <p class="quiz-lead">치앙마이 멤버만 열 수 있는 봉투예요.<br>세 가지 암호를 맞혀 주세요.</p>
+    <div class="quiz-progress type" id="quizProgress"></div>
+    <div class="quiz-body" id="quizBody"></div>
+    <p class="quiz-feedback hand" id="quizFeedback" aria-live="polite"></p>
+    <div class="stamp" id="stamp">PASS</div>
+  </div>
+</div>
+
+<!-- ============ SCENE 2 : invitation ============ -->
+<main id="invite" class="invite" hidden>
+
+  <section class="hero">
+    <svg viewBox="0 0 120 120" class="hero-seal" aria-hidden="true"><use href="#sealArt"/></svg>
+    <div class="lace">
+      <div class="lace-inner paper">
+        <p class="type hero-kicker">CHIANG MAI SOCIETY · EST. 2019</p>
+        <h1 class="gothic hero-title">You're Invited</h1>
+        <p class="hero-ko">여정의 집들이에 초대합니다</p>
+        <p class="hero-copy">2019년 치앙마이에서 처음 만난 우리,<br>여덟 번째 겨울에는 우리 집에서 만나요.</p>
+        <p class="hand hero-note">입장 심사 통과를 축하해요, 멤버님!</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+  <section class="menu-head">
+    <p class="type">MENU DU SOIR</p>
+    <h2 class="script">the Evening Course</h2>
+    <p class="menu-head-ko">오늘의 코스는 다섯 접시로 준비했어요</p>
+  </section>
+
+  <!-- I. Apéritif : 일시 -->
+  <article class="course paper reveal">
+    <header class="course-head">
+      <span class="roman">I</span>
+      <div><p class="type course-fr">Apéritif</p><h3 class="course-ko">일시</h3></div>
+    </header>
+    <p class="big">2027. 1. 2 <span class="dim">SAT</span></p>
+    <p class="big">오후 2시</p>
+    <p class="dday hand" id="dday"></p>
+    <div class="btn-row">
+      <a class="btn" id="gcalBtn" target="_blank" rel="noopener">구글 캘린더에 담기</a>
+      <button class="btn ghost" id="icsBtn">캘린더 파일(.ics)</button>
+    </div>
+  </article>
+
+  <!-- II. Entrée : 장소 -->
+  <article class="course paper reveal">
+    <header class="course-head">
+      <span class="roman">II</span>
+      <div><p class="type course-fr">Entrée</p><h3 class="course-ko">장소</h3></div>
+    </header>
+    <p class="big" id="addrRoad">· · ·</p>
+    <p class="big" id="addrUnit"></p>
+    <p class="small dim">입장 암호로 풀린 주소예요. 외부에 공유하지 말아 주세요.</p>
+    <div class="btn-row">
+      <a class="btn" id="naverBtn" target="_blank" rel="noopener">네이버 지도</a>
+      <a class="btn" id="kakaoBtn" target="_blank" rel="noopener">카카오맵</a>
+      <button class="btn ghost" id="copyBtn">주소 복사</button>
+    </div>
+  </article>
+
+  <!-- III. Dress code -->
+  <article class="course paper reveal">
+    <header class="course-head">
+      <span class="roman">III</span>
+      <div><p class="type course-fr">Dress Code · Rouge</p><h3 class="course-ko">드레스코드</h3></div>
+    </header>
+    <p class="big red-word">RED</p>
+    <p class="small">한 군데라도 레드면 통과! 오늘 나의 레드 포인트는?</p>
+    <div class="chips" id="redChips" role="group" aria-label="레드 포인트 고르기"></div>
+    <p class="hand pick-msg" id="redMsg" aria-live="polite"></p>
+  </article>
+
+  <!-- IV. Main : 메뉴 -->
+  <article class="course paper reveal">
+    <header class="course-head">
+      <span class="roman">IV</span>
+      <div><p class="type course-fr">Plats Principaux</p><h3 class="course-ko">메뉴</h3></div>
+    </header>
+    <ul class="dishes" id="dishes"></ul>
+    <p class="small dim">제일 기대되는 메뉴에 하트를 눌러 주세요. 입장권에 새겨져요.</p>
+  </article>
+
+  <!-- V. Digestif : 준비물 -->
+  <article class="course paper reveal">
+    <header class="course-head">
+      <span class="roman">V</span>
+      <div><p class="type course-fr">Digestif</p><h3 class="course-ko">준비물</h3></div>
+    </header>
+    <p class="big">맑은 정신과 건강한 마음</p>
+    <div class="pledge">
+      <p class="type pledge-title">— 서 약 서 —</p>
+      <p>본인은 2027년 1월 2일, <b>맑은 정신과 건강한 마음</b>을 빠짐없이 지참하여 입장할 것을 서약합니다.</p>
+      <p class="small dim">※ 맑은 정신은 입장 시점 기준이며, 퇴장 시 상태는 책임지지 않습니다.</p>
+      <div class="sign-box">
+        <canvas id="signPad" aria-label="서명란. 손가락으로 서명하세요"></canvas>
+        <span class="sign-placeholder hand" id="signPh">여기에 서명</span>
+      </div>
+      <div class="btn-row"><button class="btn ghost" id="signClear">다시 쓰기</button></div>
+    </div>
+  </article>
+
+  <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+  <!-- Ticket -->
+  <section class="ticket-sec reveal">
+    <p class="type">PRIVATE · MEMBER ACCESS</p>
+    <h2 class="script">your Ticket</h2>
+    <p class="menu-head-ko">이름을 적으면 입장권을 발급해 드려요. 당일 문 앞에서 보여주세요.</p>
+    <form class="ticket-form" id="ticketForm" autocomplete="off">
+      <input id="guestName" maxlength="12" placeholder="이름 또는 그때 그 별명" required>
+      <button class="btn solid" type="submit">입장권 발급</button>
+    </form>
+    <div class="ticket-out" id="ticketOut" hidden>
+      <img id="ticketImg" alt="발급된 입장권">
+      <div class="btn-row center">
+        <button class="btn solid" id="saveTicket">이미지 저장</button>
+        <button class="btn ghost" id="shareTicket" hidden>공유하기</button>
+      </div>
+      <p class="small dim center">저장이 안 되면 이미지를 길게 눌러 저장하세요.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="hand">참석 여부는 여정에게 카톡으로 알려주세요!</p>
+    <p class="type dim">CHIANG MAI SOCIETY · EST. 2019 · HOSTED BY 여정</p>
+  </footer>
+</main>
+
+<!-- shared SVG art -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="waxG" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#e9cf7c"/>
+      <stop offset=".45" stop-color="#b08a2e"/>
+      <stop offset=".8" stop-color="#6e5214"/>
+      <stop offset="1" stop-color="#3f2e08"/>
+    </radialGradient>
+    <radialGradient id="waxIn" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#c9a447"/>
+      <stop offset="1" stop-color="#7a5c18"/>
+    </radialGradient>
+    <filter id="emboss">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="3" specularConstant=".9" specularExponent="18" lighting-color="#fff4c8" result="s">
+        <fePointLight x="-40" y="-60" z="120"/>
+      </feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+      <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".55" k4="0"/>
+    </filter>
+    <g id="sealArt">
+      <path filter="url(#emboss)" fill="url(#waxG)" d="M60 4c9 0 13 5 20 7s14 1 19 8 3 12 6 19 10 11 10 22-6 14-8 21 1 14-6 20-13 4-19 8-11 9-22 9-14-6-21-8-14 0-19-6-3-13-7-19-9-12-9-24 6-14 8-21-1-13 5-19 13-4 19-8 10-9 24-9z"/>
+      <circle cx="60" cy="60" r="38" fill="url(#waxIn)" filter="url(#emboss)"/>
+      <circle cx="60" cy="60" r="34" fill="none" stroke="#5c430f" stroke-width="1.2" opacity=".7"/>
+      <g filter="url(#emboss)" fill="#9c7a26" stroke="#5a4110" stroke-width=".8">
+        <path d="M60 36c4 5 4 9 0 13-4-4-4-8 0-13z"/>
+        <path d="M60 84c4-5 4-9 0-13-4 4-4 8 0 13z"/>
+        <path d="M36 60c5-4 9-4 13 0-4 4-8 4-13 0z"/>
+        <path d="M84 60c-5-4-9-4-13 0 4 4 8 4 13 0z"/>
+        <path d="M43 43c6 1 9 4 9 9-5 0-8-3-9-9z"/>
+        <path d="M77 43c-6 1-9 4-9 9 5 0 8-3 9-9z"/>
+        <path d="M43 77c6-1 9-4 9-9-5 0-8 3-9 9z"/>
+        <path d="M77 77c-6-1-9-4-9-9 5 0 8 3 9 9z"/>
+        <circle cx="60" cy="60" r="7"/>
+      </g>
+      <text x="60" y="63.5" text-anchor="middle" font-family="Pinyon Script, serif" font-size="11" fill="#3f2e08">CM</text>
+    </g>
+  </defs>
+</svg>
+
+<script src="assets/lock.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
