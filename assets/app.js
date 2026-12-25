@@ -291,7 +291,7 @@
     c.fillStyle = '#1b1414'; c.font = '72px "MCST Sseugi", "Noto Serif KR"'; c.fillText(name, W / 2, 848);
     // details
     const rows = [
-      ['DATE', '2027. 1. 2 SAT  2PM'],
+      ['DATE', '2027. 1. 2 SAT'],
       ['ROOM', ADDR ? ADDR.unit.replace('호', '') : '-'],
       ['DRESS', 'RED'],
       ['MENU', fav ? `${fav} ♥` : '전부 다 기대 중'],
