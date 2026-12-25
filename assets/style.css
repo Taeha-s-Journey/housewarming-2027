@@ -1,3 +1,9 @@
+@font-face{
+  font-family:"MCST Sseugi";
+  src:url("mn.woff2") format("woff2");
+  font-display:swap;
+  unicode-range:U+AC00-D7A3, U+1100-11FF, U+3130-318F;
+}
 :root{
   --ink:#1b1414;
   --black:#0d0b0b;
@@ -18,7 +24,8 @@ body{
   background-image:var(--noise), radial-gradient(ellipse at 50% 35%, #231b1b 0%, #0d0b0b 70%);
   background-attachment:fixed;
   color:var(--ink);
-  font-family:"Noto Serif KR", serif;
+  font-family:"MCST Sseugi", "Noto Serif KR", serif;
+  font-synthesis:none;
   min-height:100vh;
   overflow-x:hidden;
 }
@@ -26,8 +33,8 @@ body.is-sealed{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gothic{font-family:"Playfair Display", Georgia, serif;font-style:italic;font-weight:500;letter-spacing:-.01em}
 .script{font-family:"Playfair Display", Georgia, serif;font-style:italic;font-weight:400}
-.type{font-family:"Special Elite", "Courier New", monospace;letter-spacing:.06em}
-.hand{font-family:"Noto Serif KR", serif;letter-spacing:.02em}
+.type{font-family:"Special Elite", "MCST Sseugi", "Courier New", monospace;letter-spacing:.06em}
+.hand{font-family:"MCST Sseugi", "Noto Serif KR", serif;letter-spacing:.02em}
 .dim{color:var(--muted)}
 .small{font-size:14px;line-height:1.6;word-break:keep-all}
 .center{text-align:center;justify-content:center}
@@ -148,7 +155,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .invite{
   position:relative;z-index:1;
   width:min(100%, 480px);margin:0 auto;
-  padding:48px 18px 60px;
+  padding:48px 18px calc(110px + env(safe-area-inset-bottom));
   color:var(--cream);
 }
 .invite[hidden]{display:none}
@@ -214,7 +221,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .course-fr{font-size:12px;color:var(--wine)}
 .course-ko{font-size:20px}
 .big{font-size:22px;font-weight:700;line-height:1.45;word-break:keep-all}
-.red-word{font-family:"Playfair Display", Georgia, serif;font-style:italic;font-size:46px;font-weight:600;margin-bottom:8px;color:var(--red2);line-height:1}
+.red-word{font-family:"Playfair Display", Georgia, serif;font-style:italic;font-size:46px;font-weight:600;color:var(--red2);line-height:1}
 .dday{font-size:14px;font-weight:500;color:var(--red);margin-top:4px}
 
 .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -272,3 +279,86 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* address icons */
+.icon-row{display:flex;align-items:center;gap:12px;margin-top:16px}
+.icon-btn{
+  width:46px;height:46px;border-radius:13px;overflow:hidden;flex:none;
+  display:grid;place-items:center;
+  box-shadow:0 3px 8px rgba(40,20,10,.25), 0 0 0 1px rgba(60,30,20,.12);
+  transition:transform .15s;
+}
+.icon-btn:active{transform:scale(.93)}
+.icon-btn img{width:100%;height:100%;display:block}
+.icon-btn.copy{background:#fbf7ee;color:var(--wine)}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn .ic-check{display:none}
+.icon-btn.done .ic-copy{display:none}
+.icon-btn.done .ic-check{display:block}
+.copy-toast{font-size:13px;color:var(--wine);opacity:0;transition:opacity .3s}
+.copy-toast.show{opacity:1}
+
+/* pledge + ticket */
+.ticket-sec .pledge{
+  margin:20px 0 0;padding:22px 18px 20px;text-align:left;color:var(--ink);
+  border:0;border-radius:3px;
+  background-color:var(--cream);
+  background-image:var(--noise-paper), linear-gradient(160deg, #f4ecdb 0%, #e9ddc4 100%);
+  box-shadow:0 14px 30px rgba(0,0,0,.5);
+  outline:1px solid rgba(90,15,12,.25);outline-offset:-7px;
+}
+.pledge-name{display:flex;align-items:baseline;gap:12px;margin:6px 0 14px}
+.pledge-name span{font-size:14px;color:var(--wine);flex:none}
+.pledge-name input{
+  flex:1;min-width:0;border:0;border-bottom:1px solid var(--ink);background:transparent;
+  font:inherit;font-size:18px;font-weight:600;padding:4px 2px;color:var(--ink);border-radius:0;
+}
+.pledge-name input:focus{outline:none;border-bottom-color:var(--red2)}
+.pledge-name input::placeholder{color:rgba(60,40,30,.35);font-weight:400;font-size:15px}
+.sign-clear{position:absolute;right:8px;top:8px;font-size:12px;color:var(--muted);padding:4px 8px;border:1px solid rgba(90,15,12,.35);border-radius:999px;background:rgba(255,255,255,.5)}
+.ticket-sec .issue-btn{width:100%;margin-top:16px;padding:14px;font-size:15px;background:var(--red2);border-color:var(--red2);color:#fff}
+.issue-btn[disabled]{opacity:.35;cursor:not-allowed}
+.pledge-hint{text-align:center;font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}
+.ticket-sec .pledge .small.dim{color:var(--muted)}
+.ticket-out{margin-top:26px}
+
+.one-line{white-space:nowrap;font-size:clamp(16px, 4.9vw, 22px);letter-spacing:-.01em}
+.icon-btn[hidden]{display:none}
+.icon-btn{background:#fbf7ee;color:var(--wine)}
+.icon-btn .ic-brand{width:28px;height:28px;stroke:none}
+.icon-btn .ic-brand .fill{fill:currentColor}
+.icon-btn .ic-brand .knock{fill:#fbf7ee}
+.ticket-out .btn-row{align-items:center;gap:12px}
+.ticket-out .save-help{margin-top:18px}
+.icon-btn.share{width:46px;height:46px;border-radius:50%;background:transparent;color:var(--cream);box-shadow:none;border:1px solid #8f8475}
+.icon-btn.share svg{width:20px;height:20px}
+.pledge-hint{margin-top:12px}
+
+.course-head{position:relative}
+.head-icons{margin:0 0 0 auto;gap:8px;position:relative}
+.head-icons .icon-btn{width:34px;height:34px;border-radius:10px;box-shadow:0 2px 5px rgba(40,20,10,.2), 0 0 0 1px rgba(60,30,20,.12)}
+.head-icons .icon-btn .ic-brand{width:21px;height:21px}
+.head-icons .icon-btn svg{width:17px;height:17px}
+.head-icons .copy-toast{position:absolute;right:0;top:calc(100% + 6px);white-space:nowrap;font-size:12px}
+
+/* 쓰기 정체: single weight, keep everything regular */
+.big,.hero-ko,.course-ko,.dish-name,.q-text,.pledge b,.pledge-name input,.issue-btn,.quiz-feedback,.dday,.copy-toast{font-weight:400}
+.hero-ko{font-size:22px}
+.big{font-size:23px}
+.one-line{font-size:clamp(17px, 5.2vw, 23px)}
+.q-text{font-size:19px}
+.course-ko{font-size:21px}
+.dish-name{font-size:20px}
+.font-credit{font-size:10px;color:#5f564b;margin-top:6px;font-family:"MCST Sseugi", "Noto Serif KR", serif;letter-spacing:.02em}
+body{letter-spacing:-.02em}
+.q-opt{font-size:16.5px}
+.quiz-lead{font-size:15.5px}
+.hero-copy{font-size:16.5px}
+.small{font-size:15px}
+.pledge{font-size:16.5px}
+.menu-head-ko{font-size:15px}
+.scene-hint{font-size:16px}
+.foot .hand{font-size:17px}
+.quiz-feedback{font-size:16px}
+
+.big.red-word{font-size:46px}

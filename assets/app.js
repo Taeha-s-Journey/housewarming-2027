@@ -84,7 +84,7 @@
     answers[qi] = text.trim();
     const stamp = $('#stamp');
     stamp.classList.remove('show'); void stamp.offsetWidth; stamp.classList.add('show');
-    $('#quizFeedback').textContent = qi < 2 ? '정답! 다음 암호로 넘어갈게요' : '확인 완료. 어서 오세요, 멤버님';
+    $('#quizFeedback').textContent = qi < 2 ? '정답! 다음 암호로 넘어갈게요' : '확인 완료. 어서 오세요!';
     await wait(1100);
     stamp.classList.remove('show');
     qi++;
@@ -147,52 +147,22 @@
     try { ADDR = await decryptAddress(p); openEnvelope(true); } catch (_) { sessionStorage.removeItem('cms-pass'); }
   })();
 
-  /* ---------- I. date ---------- */
-  const EVENT = { title: '여정의 집들이 · Chiang Mai Society', start: '20270102T050000Z', end: '20270102T090000Z' };
-  (function dday() {
-    const target = new Date('2027-01-02T14:00:00+09:00');
-    const now = new Date();
-    const kst = (d) => new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
-    const days = Math.round((new Date(kst(target)) - new Date(kst(now))) / 864e5);
-    $('#dday').textContent = days > 0 ? `D-${days}, 레드 아이템 준비할 시간!` : days === 0 ? '바로 오늘이에요!' : '즐거웠어요, 또 만나요!';
-  })();
-  function calDetails() {
-    return '드레스코드: 레드\n메뉴: 양고기 스테이크, 토마토 파스타, 회\n준비물: 맑은 정신과 건강한 마음';
-  }
+  /* ---------- II. address ---------- */
   function fillAddress() {
     const full = ADDR ? `${ADDR.road}, ${ADDR.unit}` : '';
     if (ADDR) {
-      $('#addrRoad').textContent = ADDR.road;
-      $('#addrUnit').textContent = ADDR.unit;
+      $('#addr').textContent = full;
       $('#naverBtn').href = `https://map.naver.com/p/search/${encodeURIComponent(ADDR.query)}`;
       $('#kakaoBtn').href = `https://map.kakao.com/link/search/${encodeURIComponent(ADDR.query)}`;
     } else {
-      $('#addrRoad').textContent = '주소를 불러오지 못했어요';
-      $('#addrUnit').textContent = '여정에게 물어봐 주세요';
+      $('#addr').textContent = '주소를 불러오지 못했어요. 여정에게 물어봐 주세요';
     }
-    const g = new URL('https://calendar.google.com/calendar/render');
-    g.searchParams.set('action', 'TEMPLATE');
-    g.searchParams.set('text', EVENT.title);
-    g.searchParams.set('dates', `${EVENT.start}/${EVENT.end}`);
-    g.searchParams.set('details', calDetails());
-    if (full) g.searchParams.set('location', full);
-    $('#gcalBtn').href = g.toString();
-    $('#icsBtn').onclick = () => {
-      const esc = (t) => t.replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
-      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Chiang Mai Society//Invite//KO', 'BEGIN:VEVENT',
-        `UID:housewarming-2027@cms`, `DTSTAMP:20261225T000000Z`, `DTSTART:${EVENT.start}`, `DTEND:${EVENT.end}`,
-        `SUMMARY:${esc(EVENT.title)}`, `DESCRIPTION:${esc(calDetails())}`, full ? `LOCATION:${esc(full)}` : '',
-        'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-      a.download = 'housewarming-2027.ics';
-      a.click();
-    };
     $('#copyBtn').onclick = async () => {
       if (!full) return;
-      try { await navigator.clipboard.writeText(full); $('#copyBtn').textContent = '복사 완료!'; }
-      catch (_) { prompt('주소를 복사하세요', full); }
-      setTimeout(() => ($('#copyBtn').textContent = '주소 복사'), 1600);
+      try { await navigator.clipboard.writeText(full); }
+      catch (_) { prompt('주소를 복사하세요', full); return; }
+      $('#copyBtn').classList.add('done'); $('#copyToast').textContent = '주소를 복사했어요'; $('#copyToast').classList.add('show');
+      setTimeout(() => { $('#copyBtn').classList.remove('done'); $('#copyToast').classList.remove('show'); }, 1600);
     };
   }
 
@@ -221,6 +191,11 @@
 
   /* ---------- V. signature ---------- */
   let signed = false, padReady = false;
+  function updateIssue() {
+    const ok = signed && $('#guestName').value.trim().length > 0;
+    $('#issueBtn').disabled = !ok;
+  }
+  $('#guestName').addEventListener('input', updateIssue);
   function setupSignPad() {
     if (padReady) return; padReady = true;
     const cv = $('#signPad'), ctx = cv.getContext('2d');
@@ -241,12 +216,12 @@
       const p = pos(e);
       ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
       last = p;
-      if (!signed) { signed = true; $('#signPh').style.display = 'none'; }
+      if (!signed) { signed = true; $('#signPh').style.display = 'none'; updateIssue(); }
     });
     const end = () => (drawing = false);
     cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
     $('#signClear').addEventListener('click', () => {
-      ctx.clearRect(0, 0, cv.width, cv.height); signed = false; $('#signPh').style.display = '';
+      ctx.clearRect(0, 0, cv.width, cv.height); signed = false; $('#signPh').style.display = ''; updateIssue();
     });
   }
 
@@ -269,7 +244,7 @@
   async function drawTicket(name) {
     await Promise.all([
       document.fonts.load('italic 500 64px "Playfair Display"'), document.fonts.load('italic 400 64px "Playfair Display"'),
-      document.fonts.load('24px "Special Elite"'), document.fonts.load('700 40px "Noto Serif KR"'),
+      document.fonts.load('24px "Special Elite"'), document.fonts.load('40px "MCST Sseugi"', '가나다'), document.fonts.load('700 40px "Noto Serif KR"'),
       document.fonts.load('500 28px "Noto Serif KR"'),
     ]);
     const W = 720, H = 1320, cv = document.createElement('canvas');
@@ -310,7 +285,7 @@
     });
     // name
     c.fillStyle = '#5a0f0c'; c.font = '22px "Special Elite"'; c.fillText('ADMIT ONE', W / 2, 770);
-    c.fillStyle = '#1b1414'; c.font = '700 64px "Noto Serif KR"'; c.fillText(name, W / 2, 848);
+    c.fillStyle = '#1b1414'; c.font = '72px "MCST Sseugi", "Noto Serif KR"'; c.fillText(name, W / 2, 848);
     // details
     const rows = [
       ['DATE', '2027. 1. 2 SAT  2PM'],
@@ -321,7 +296,7 @@
     let y = 920;
     rows.forEach(([k, v]) => {
       c.textAlign = 'left'; c.font = '22px "Special Elite"'; c.fillStyle = '#7b6e5f'; c.fillText(k, 96, y);
-      c.textAlign = 'right'; c.font = '700 28px "Noto Serif KR"'; c.fillStyle = '#1b1414';
+      c.textAlign = 'right'; c.font = '30px "MCST Sseugi", "Noto Serif KR"'; c.fillStyle = '#1b1414';
       const lines = wrapLines(c, v, 420); lines.forEach((ln, i) => c.fillText(ln, W - 96, y + i * 36));
       c.strokeStyle = 'rgba(90,15,12,.25)'; c.lineWidth = 1; c.setLineDash([2, 6]);
       y += 36 * (lines.length - 1);
@@ -335,7 +310,7 @@
       const sw = 300, sh = sw * sp.height / sp.width;
       c.drawImage(sp, W - 96 - sw, y - 30, sw, Math.min(sh, 120));
     } else {
-      c.textAlign = 'right'; c.font = '500 26px "Noto Serif KR"'; c.fillStyle = '#8e1b17'; c.fillText('맑은 정신 지참 약속', W - 96, y + 24);
+      c.textAlign = 'right'; c.font = '30px "MCST Sseugi", "Noto Serif KR"'; c.fillStyle = '#8e1b17'; c.fillText('맑은 정신 지참 약속', W - 96, y + 24);
     }
     // footer
     c.textAlign = 'center'; c.font = '20px "Special Elite"'; c.fillStyle = '#5a0f0c';
@@ -347,7 +322,7 @@
   $('#ticketForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = $('#guestName').value.trim();
-    if (!name) return;
+    if (!name || !signed) { updateIssue(); return; }
     const cv = await drawTicket(name);
     const url = cv.toDataURL('image/png');
     $('#ticketImg').src = url;
