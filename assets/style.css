@@ -362,3 +362,7 @@ body{letter-spacing:-.02em}
 .quiz-feedback{font-size:16px}
 
 .big.red-word{font-size:46px}
+
+.dish-note{display:block;font-size:13px;color:var(--muted);margin-top:2px;letter-spacing:-.02em}
+.dishes + .menu-note{margin-top:16px;color:var(--wine)}
+.menu-note + .small{margin-top:4px}

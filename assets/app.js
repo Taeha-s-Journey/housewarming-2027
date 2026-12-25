@@ -169,8 +169,10 @@
   /* ---------- IV. menu ---------- */
   const DISHES = [
     { ko: '양고기 스테이크', fr: 'Lamb Steak' },
+    { ko: '안심 스테이크', fr: 'Tenderloin' },
     { ko: '토마토 파스타', fr: 'Pomodoro' },
-    { ko: '회', fr: 'Sashimi' },
+    { ko: '레몬 파스타', fr: 'al Limone' },
+    { ko: '회', note: '(방어회 또는 밀치회)', fr: 'Sashimi' },
   ];
   let fav = null;
   DISHES.forEach((d) => {
@@ -178,6 +180,7 @@
     li.className = 'dish';
     li.innerHTML = `<span class="dish-name"></span><span class="dish-dots"></span><span class="dish-fr"></span><button class="heart" aria-pressed="false">♡</button>`;
     li.querySelector('.dish-name').textContent = d.ko;
+    if (d.note) { const n = document.createElement('span'); n.className = 'dish-note'; n.textContent = d.note; li.querySelector('.dish-name').appendChild(n); }
     li.querySelector('.dish-fr').textContent = d.fr;
     const h = li.querySelector('.heart');
     h.setAttribute('aria-label', `${d.ko} 제일 기대돼요`);
