@@ -4,47 +4,6 @@
   const enc = new TextEncoder();
   const LOCK = window.CMS_LOCK;
 
-  /* ---------- silver tray (generated SVG) ---------- */
-  (function drawTray() {
-    const svg = $('#tray');
-    const NS = 'http://www.w3.org/2000/svg';
-    const cx = 200, cy = 200, rx = 186, ry = 178;
-    let s = `
-      <defs>
-        <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#f4f4f2"/><stop offset=".18" stop-color="#9c9c98"/>
-          <stop offset=".35" stop-color="#e6e6e2"/><stop offset=".55" stop-color="#6f6f6b"/>
-          <stop offset=".75" stop-color="#d4d4cf"/><stop offset="1" stop-color="#5d5d59"/>
-        </linearGradient>
-        <radialGradient id="bead" cx="35%" cy="30%" r="70%">
-          <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#a9a9a4"/><stop offset="1" stop-color="#4a4a46"/>
-        </radialGradient>
-        <radialGradient id="plate" cx="45%" cy="40%" r="65%">
-          <stop offset="0" stop-color="#5c5c5a"/><stop offset=".55" stop-color="#2b2b2a"/><stop offset="1" stop-color="#121212"/>
-        </radialGradient>
-        <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <ellipse cx="${cx}" cy="${cy}" rx="${rx + 6}" ry="${ry + 6}" fill="#2a2a28"/>`;
-    // scalloped ornate rim
-    const N = 44;
-    for (let i = 0; i < N; i++) {
-      const a = (i / N) * Math.PI * 2;
-      const x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry;
-      const big = i % 4 === 0;
-      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${big ? 15 : 11}" fill="url(#bead)" stroke="#3b3b38" stroke-width="1"/>`;
-      if (big) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="none" stroke="#3b3b38" stroke-width="1.2" opacity=".8"/>`;
-    }
-    s += `
-      <ellipse cx="${cx}" cy="${cy}" rx="${rx - 8}" ry="${ry - 8}" fill="url(#silver)" stroke="#3a3a37" stroke-width="1.5"/>
-      <ellipse cx="${cx}" cy="${cy}" rx="${rx - 22}" ry="${ry - 22}" fill="none" stroke="#f1f1ee" stroke-width="2" opacity=".65"/>
-      <ellipse cx="${cx}" cy="${cy}" rx="${rx - 26}" ry="${ry - 26}" fill="none" stroke="#3a3a37" stroke-width="1.2" stroke-dasharray="2 4"/>
-      <ellipse cx="${cx}" cy="${cy}" rx="${rx - 34}" ry="${ry - 34}" fill="url(#plate)" stroke="#1b1b1a" stroke-width="2"/>
-      <ellipse cx="${cx - 30}" cy="${cy - 40}" rx="${rx - 70}" ry="${ry - 90}" fill="url(#shine)"/>`;
-    svg.innerHTML = s;
-  })();
-
   /* ---------- quiz ---------- */
   const QUESTIONS = [
     {
@@ -162,7 +121,7 @@
     if (!fast) {
       $('#sceneHint').textContent = '';
       $('#envelope').classList.add('open');
-      await wait(2300);
+      await wait(3400);
     }
     $('#scene').classList.add('gone');
     document.body.classList.remove('is-sealed');
@@ -237,25 +196,6 @@
     };
   }
 
-  /* ---------- III. dress code ---------- */
-  const REDS = ['립스틱', '니트·상의', '스커트·바지', '양말', '액세서리', '네일', '머리끈·모자', '전신 레드'];
-  const RED_MSG = {
-    '전신 레드': '전신 레드라니, 오늘의 주인공 예약!',
-    '양말': '보일 듯 말 듯 양말 레드, 센스 인정',
-    '립스틱': '립 하나로 끝내는 미니멀 레드, 좋아요',
-  };
-  const redPicks = new Set();
-  REDS.forEach((r) => {
-    const c = document.createElement('button');
-    c.className = 'chip'; c.textContent = r; c.setAttribute('aria-pressed', 'false');
-    c.addEventListener('click', () => {
-      redPicks.has(r) ? redPicks.delete(r) : redPicks.add(r);
-      c.classList.toggle('on'); c.setAttribute('aria-pressed', c.classList.contains('on'));
-      $('#redMsg').textContent = !redPicks.size ? '' : RED_MSG[r] && redPicks.has(r) ? RED_MSG[r] : `레드 ${[...redPicks].join(', ')}로 입장 확인!`;
-    });
-    $('#redChips').appendChild(c);
-  });
-
   /* ---------- IV. menu ---------- */
   const DISHES = [
     { ko: '양고기 스테이크', fr: 'Lamb Steak' },
@@ -328,9 +268,9 @@
   }
   async function drawTicket(name) {
     await Promise.all([
-      document.fonts.load('64px "Pinyon Script"'), document.fonts.load('40px "UnifrakturMaguntia"'),
-      document.fonts.load('24px "Special Elite"'), document.fonts.load('700 40px "Gowun Batang"'),
-      document.fonts.load('40px "Nanum Pen Script"'),
+      document.fonts.load('italic 500 64px "Playfair Display"'), document.fonts.load('italic 400 64px "Playfair Display"'),
+      document.fonts.load('24px "Special Elite"'), document.fonts.load('700 40px "Noto Serif KR"'),
+      document.fonts.load('500 28px "Noto Serif KR"'),
     ]);
     const W = 720, H = 1320, cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
@@ -351,11 +291,11 @@
     c.beginPath(); c.moveTo(50, py); c.lineTo(W - 50, py); c.stroke(); c.setLineDash([]);
     c.textAlign = 'center';
     // header
-    c.fillStyle = '#5a0f0c'; c.font = '120px "Pinyon Script"'; c.fillText('Private', W / 2, 170);
+    c.fillStyle = '#5a0f0c'; c.font = 'italic 400 104px "Playfair Display"'; c.fillText('Private', W / 2, 170);
     c.font = '30px "Special Elite"'; c.fillStyle = '#3a2b22'; c.fillText('M E M B E R   A C C E S S', W / 2, 228);
     c.font = '22px "Special Elite"'; c.fillStyle = '#7b6e5f'; c.fillText(memberNo(name), W / 2, 280);
     // society
-    c.fillStyle = '#1b1414'; c.font = '54px "UnifrakturMaguntia"'; c.fillText('Chiang Mai Society', W / 2, 420);
+    c.fillStyle = '#1b1414'; c.font = 'italic 500 50px "Playfair Display"'; c.fillText('Chiang Mai Society', W / 2, 420);
     c.font = '20px "Special Elite"'; c.fillStyle = '#7b6e5f'; c.fillText('EST. 2019  ·  HOUSEWARMING 2027', W / 2, 460);
     // oval frame w/ seal
     c.save(); c.translate(W / 2, 600);
@@ -364,24 +304,24 @@
     for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; c.fillStyle = '#9c9c98'; c.beginPath(); c.arc(Math.cos(a) * 100, Math.sin(a) * 121, 6, 0, Math.PI * 2); c.fill(); }
     c.restore();
     await new Promise((res) => {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">${document.getElementById('sealArt').parentNode.outerHTML}<use href="#sealArt"/></svg>`;
-      const im = new Image(); im.onload = () => { c.drawImage(im, W / 2 - 75, 525, 150, 150); res(); }; im.onerror = res;
-      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      const im = new Image();
+      im.onload = () => { c.save(); c.beginPath(); c.arc(W / 2, 600, 60, 0, Math.PI * 2); c.clip(); c.drawImage(im, W / 2 - 77, 523, 154, 154); c.restore(); res(); };
+      im.onerror = res; im.src = 'assets/seal.png';
     });
     // name
     c.fillStyle = '#5a0f0c'; c.font = '22px "Special Elite"'; c.fillText('ADMIT ONE', W / 2, 770);
-    c.fillStyle = '#1b1414'; c.font = '700 64px "Gowun Batang"'; c.fillText(name, W / 2, 848);
+    c.fillStyle = '#1b1414'; c.font = '700 64px "Noto Serif KR"'; c.fillText(name, W / 2, 848);
     // details
     const rows = [
       ['DATE', '2027. 1. 2 SAT  2PM'],
       ['ROOM', ADDR ? ADDR.unit.replace('호', '') : '-'],
-      ['RED', redPicks.size ? [...redPicks].join(', ') : '당일 공개'],
+      ['DRESS', 'RED'],
       ['MENU', fav ? `${fav} ♥` : '전부 다 기대 중'],
     ];
     let y = 920;
     rows.forEach(([k, v]) => {
       c.textAlign = 'left'; c.font = '22px "Special Elite"'; c.fillStyle = '#7b6e5f'; c.fillText(k, 96, y);
-      c.textAlign = 'right'; c.font = '700 28px "Gowun Batang"'; c.fillStyle = '#1b1414';
+      c.textAlign = 'right'; c.font = '700 28px "Noto Serif KR"'; c.fillStyle = '#1b1414';
       const lines = wrapLines(c, v, 420); lines.forEach((ln, i) => c.fillText(ln, W - 96, y + i * 36));
       c.strokeStyle = 'rgba(90,15,12,.25)'; c.lineWidth = 1; c.setLineDash([2, 6]);
       y += 36 * (lines.length - 1);
@@ -395,7 +335,7 @@
       const sw = 300, sh = sw * sp.height / sp.width;
       c.drawImage(sp, W - 96 - sw, y - 30, sw, Math.min(sh, 120));
     } else {
-      c.textAlign = 'right'; c.font = '40px "Nanum Pen Script"'; c.fillStyle = '#8e1b17'; c.fillText('맑은 정신 지참 약속!', W - 96, y + 24);
+      c.textAlign = 'right'; c.font = '500 26px "Noto Serif KR"'; c.fillStyle = '#8e1b17'; c.fillText('맑은 정신 지참 약속', W - 96, y + 24);
     }
     // footer
     c.textAlign = 'center'; c.font = '20px "Special Elite"'; c.fillStyle = '#5a0f0c';
